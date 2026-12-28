@@ -1,4 +1,9 @@
 # Forecasting monthly Steam launches
+
+**R · Python · Time series**  |  Five-month test MAPE **16.48%**. October accounted for 46% of the total shortfall.
+
+![Actual Steam launches exceeded forecasts in every test month. October peaked at 4,279 against 2,936 forecast.](results.png)
+
 How well does seasonal forecasting capture rapid growth? I compared ETS and SARIMA on 138 months and evaluated the selected ETS(M,A,M) on July–November 2026.
 
 | Forecast | Five-month MAPE | Mean shortfall (games) |
@@ -9,7 +14,7 @@ How well does seasonal forecasting capture rapid growth? I compared ETS and SARI
 
 All five months exceeded the point forecast. October alone contributed 1,343 of the 2,899 missing launches. Recheck at multiple forecast origins before relying on this short window.
 
-Run `python evaluate.py` with Python 3.10+ for the offline benchmark. Monthly counts and rounded forecasts come from Tables 15–16 of my IST489 report (Steam Spy). The original source files are not included. For a fresh fit, install the R package forecast and run `Rscript refit.R`. This extension compares rolling five-month errors on training data before the final holdout. Automatic model choices may differ from the original study.
+Run `python evaluate.py` with Python 3.10+ for the offline benchmark. Monthly counts and rounded forecasts come from Tables 15–16 of my IST489 report (Steam Spy). The raw SPSS and Excel inputs are represented here by a single monthly CSV. For a fresh fit, run `Rscript requirements.R` to install the forecast package and run `Rscript refit.R`. This extension compares rolling five-month errors on training data before the final holdout. Automatic model choices may differ from the original study.
 
 ## Source guide
 [Final report in Turkish](report-138.pdf) · [Earlier transformed SARIMA experiment](transformed-132.pdf)
